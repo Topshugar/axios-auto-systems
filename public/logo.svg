@@ -1,28 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="460" viewBox="0 0 400 460" role="img" aria-labelledby="title">
-  <title id="title">Axios Auto Systems Logo</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="680" viewBox="0 0 600 680">
+  <!-- Background: Transparent - Navy page shows through, same as approved image -->
+  <defs>
+    <!-- Gold gradient: Matches the gold shield and gold tick in approved image -->
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E9C46A"/>
+      <stop offset="50%" stop-color="#D4A94E"/>
+      <stop offset="100%" stop-color="#C9A227"/>
+    </linearGradient>
+  </defs>
 
-  <!-- Background: Transparent for use on light and dark backgrounds -->
-  <!-- Shield outline: Symbolises trust, protection and verified status -->
-  <path d="M200 10 L350 60 V180 C350 270 285 340 200 395 C115 340 50 270 50 180 V60 Z" fill="none" stroke="#1A0F4A" stroke-width="22" stroke-linejoin="miter"/>
+  <!-- Outer shield: Thick gold outline -->
+  <path d="M300 20 L495 75 V285 C495 420 405 515 300 575 C195 515 105 420 105 285 V75 Z" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linejoin="round"/>
 
-  <!-- Letter A: Represents Axios - bold, built into the shield -->
-  <path d="M110 310 L200 75 L290 310" fill="none" stroke="#1A0F4A" stroke-width="28" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M155 230 L245 230" stroke="#FFFFFF" stroke-width="24" stroke-linecap="square"/>
+  <!-- Inner shield: Thin gold outline -->
+  <path d="M300 48 L465 95 V285 C465 400 385 485 300 542 C215 485 135 400 135 285 V95 Z" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.8"/>
 
-  <!-- Tick / Checkmark: Confirms the vehicle has passed automatic verification -->
-  <!-- Navy tick with gold highlight, sweeping across the A -->
-  <path d="M165 245 L210 300 L370 125" fill="none" stroke="#1A0F4A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M168 238 L210 292 L362 118" fill="none" stroke="#C9A227" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Letter A: Bold white, centre of shield -->
+  <path d="M175 415 L285 140 H315 L425 415 H360 L300 250 L240 415 Z" fill="#FFFFFF"/>
+  <!-- Leg of A - bottom left cut by tick, kept as in approved image -->
+  <path d="M175 415 L205 415 L225 360 L190 360 Z" fill="#FFFFFF"/>
 
-  <!-- Car silhouette: Represents Auto Systems - at the base of the shield -->
-  <g fill="none" stroke="#1A0F4A" stroke-width="4">
-    <path d="M105 345 C140 335 170 320 210 320 C250 320 275 330 305 342 C315 346 325 352 325 360" />
-    <path d="M125 360 C125 348 135 342 145 342 C155 342 162 348 162 360" />
-    <path d="M255 360 C255 348 265 342 275 342 C285 342 292 348 292 360" />
+  <!-- Gold tick: Swooping checkmark across the A - verification symbol -->
+  <path d="M130 345 C180 360 210 385 230 410 C280 360 380 300 480 230 C380 280 280 340 225 385 C205 360 170 345 130 345 Z" fill="url(#gold)"/>
+
+  <!-- Car silhouette: Small white outline car at bottom of shield -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M235 495 C245 478 265 472 285 472 L310 472 C330 472 345 478 360 485 L375 490 L375 500 L235 500 Z"/>
+    <path d="M245 500 L245 490 M355 500 L355 490"/>
+    <circle cx="265" cy="500" r="10" fill="#0B1D3A"/>
+    <circle cx="335" cy="500" r="10" fill="#0B1D3A"/>
   </g>
-  <!-- Gold line under the car: Premium finish -->
-  <path d="M125 378 C160 398 185 408 200 412 C215 408 240 398 275 378" fill="none" stroke="#C9A227" stroke-width="6" stroke-linecap="round"/>
 
-  <!-- Wordmark: Axios Auto Systems -->
-  <text x="200" y="455" font-family="Arial, sans-serif" font-size="30" font-weight="500" fill="#1A0F4A" text-anchor="middle">Axios Auto Systems</text>
+  <!-- Text: White, bold, spaced - AXIOS AUTO SYSTEMS -->
+  <text x="300" y="640" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="4">AXIOS AUTO SYSTEMS</text>
 </svg>
