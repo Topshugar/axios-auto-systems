@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buy a Car — AXIOS AUTO SYSTEMS</title>
-<link rel="icon" href="logo.svg">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy a Car — AXIOS AUTO SYSTEMS</title><link rel="icon" href="logo.svg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 :root{--navy:#0B1D3A;--gold:#C9A227;--light:#F6F7F9;--muted:#6B7280}
@@ -13,8 +11,7 @@ header{background:var(--navy);color:#fff;padding:16px 20px;position:sticky;top:0
 .nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
 .brand img{width:44px;height:44px;background:#fff;border-radius:10px;padding:2px}
-.brand b{font-size:22px;letter-spacing:2px}
-.brand span{display:block;font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700}
+.brand b{font-size:22px;letter-spacing:2px}.brand span{display:block;font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700}
 .nav-links{display:flex;gap:8px;flex-wrap:wrap}
 .nav-links a{border:1px solid #2A3F66;color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
 .nav-links a.active,.nav-links a:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
@@ -23,59 +20,40 @@ main{max-width:1100px;margin:auto;padding:20px}
 .toolbar input,.toolbar select{flex:1;min-width:150px;padding:12px;border:1px solid #E5E7EB;border-radius:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06)}
-.card-img{height:170px;background:linear-gradient(135deg,#0B1D3A,#1E3A6E);display:flex;align-items:center;justify-content:center;font-size:64px}
-.card-body{padding:16px}
-.price{font-size:20px;font-weight:900;margin:8px 0}
+.card-img{height:200px;background:linear-gradient(135deg,#0B1D3A,#1E3A6E);display:flex;align-items:center;justify-content:center;font-size:64px;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:16px}.price{font-size:20px;font-weight:900;margin:8px 0}
 .tag{display:inline-block;background:#FEF3C7;color:#92400E;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
 .btn{padding:11px;border-radius:10px;border:0;cursor:pointer;font-weight:800;flex:1}
-.view{background:var(--navy);color:#fff}
-.contact{background:var(--gold);color:var(--navy)}
+.view{background:var(--navy);color:#fff}.contact{background:var(--gold);color:var(--navy)}
 .empty{background:#fff;border:2px dashed #D1D5DB;border-radius:16px;padding:30px;text-align:center;color:var(--muted)}
-footer{background:var(--navy);color:#fff;text-align:center;padding:20px;margin-top:30px}
-footer span{color:var(--gold)}
+footer{background:var(--navy);color:#fff;text-align:center;padding:20px;margin-top:30px}footer span{color:var(--gold)}
 </style>
 </head>
 <body>
-<header><div class="nav">
-<a class="brand" href="index.html"><img src="logo.svg" alt="AXIOS"><div><b>AXIOS</b><span>AUTO SYSTEMS</span></div></a>
-<div class="nav-links"><a href="index.html">Home</a><a href="buyer.html" class="active">🛒 I'm a Buyer</a><a href="seller.html">💰 I'm a Seller</a></div>
-</div></header>
+<header><div class="nav"><a class="brand" href="index.html"><img src="logo.svg" alt="AXIOS"><div><b>AXIOS</b><span>AUTO SYSTEMS</span></div></a>
+<div class="nav-links"><a href="index.html">Home</a><a href="buyer.html" class="active">🛒 I'm a Buyer</a><a href="seller.html">💰 I'm a Seller</a></div></div></header>
 <main>
-<h1>Browse Cars 🛒</h1>
-<p style="color:#6B7280;margin:8px 0 16px">Search, filter and contact sellers directly on WhatsApp.</p>
-<div class="toolbar">
-<input id="search" oninput="renderCars()" placeholder="Search e.g. Toyota Camry">
+<h1>Browse Cars 🛒</h1><p style="color:#6B7280;margin:8px 0 16px">Real photos from real sellers.</p>
+<div class="toolbar"><input id="search" oninput="renderCars()" placeholder="Search e.g. Toyota Camry">
 <select id="filterBrand" onchange="renderCars()"><option value="">All Brands</option><option>Toyota</option><option>Honda</option><option>Lexus</option><option>Mercedes</option><option>BMW</option><option>Ford</option><option>Other</option></select>
 <select id="filterPrice" onchange="renderCars()"><option value="">Any Price</option><option value="5000000">Under ₦5M</option><option value="10000000">Under ₦10M</option><option value="20000000">Under ₦20M</option><option value="20000001">Above ₦20M</option></select>
-<select id="filterCondition" onchange="renderCars()"><option value="">New & Used</option><option>New</option><option>Foreign Used</option><option>Locally Used</option></select>
-</div>
-<div id="carsGrid" class="grid"></div>
-<div id="noCars" class="empty" style="display:none">No cars found. Try another search.</div>
-</main>
-<footer>© 2026 <span>AXIOS AUTO SYSTEMS</span></footer>
+<select id="filterCondition" onchange="renderCars()"><option value="">New & Used</option><option>New</option><option>Foreign Used</option><option>Locally Used</option></select></div>
+<div id="carsGrid" class="grid"></div><div id="noCars" class="empty" style="display:none">No cars found.</div>
+</main><footer>© 2026 <span>AXIOS AUTO SYSTEMS</span></footer>
 <script>
 let defaultCars=[
-{id:1,title:"Toyota Camry 2021",brand:"Toyota",price:12500000,condition:"Foreign Used",year:2021,location:"Lagos",name:"Axios Showroom",phone:"08030000000",desc:"Very clean, leather seats, reverse camera.",emoji:"🚗"},
-{id:2,title:"Lexus RX 350 2019",brand:"Lexus",price:28500000,condition:"Foreign Used",year:2019,location:"Abuja",name:"Axios Showroom",phone:"08030000000",desc:"Full option, sunroof, accident-free.",emoji:"🚙"},
-{id:3,title:"Honda Accord 2018",brand:"Honda",price:8900000,condition:"Locally Used",year:2018,location:"Port Harcourt",name:"Axios Showroom",phone:"08030000000",desc:"Neatly used, AC chilling, buy and drive.",emoji:"🚗"},
-{id:4,title:"Toyota Corolla 2020",brand:"Toyota",price:9800000,condition:"Foreign Used",year:2020,location:"Lagos",name:"Axios Showroom",phone:"08030000000",desc:"Clean title, fuel efficient.",emoji:"🚗"}
+{id:1,title:"Toyota Camry 2021",brand:"Toyota",price:12500000,condition:"Foreign Used",year:2021,location:"Lagos",name:"Axios Showroom",phone:"08030000000",desc:"Very clean, leather seats.",emoji:"🚗",image:""},
+{id:2,title:"Lexus RX 350 2019",brand:"Lexus",price:28500000,condition:"Foreign Used",year:2019,location:"Abuja",name:"Axios Showroom",phone:"08030000000",desc:"Full option, sunroof.",emoji:"🚙",image:""},
+{id:3,title:"Honda Accord 2018",brand:"Honda",price:8900000,condition:"Locally Used",year:2018,location:"Port Harcourt",name:"Axios Showroom",phone:"08030000000",desc:"Neatly used.",emoji:"🚗",image:""},
+{id:4,title:"Toyota Corolla 2020",brand:"Toyota",price:9800000,condition:"Foreign Used",year:2020,location:"Lagos",name:"Axios Showroom",phone:"08030000000",desc:"Clean title.",emoji:"🚗",image:""}
 ];
 let cars=JSON.parse(localStorage.getItem('axios_cars')||'null')||defaultCars;
 function renderCars(){
-let q=(document.getElementById('search').value||'').toLowerCase();
-let b=document.getElementById('filterBrand').value;
-let p=document.getElementById('filterPrice').value;
-let cond=document.getElementById('filterCondition').value;
-let list=cars.filter(c=>{
-if(q && !(c.title+' '+c.brand+' '+c.location).toLowerCase().includes(q)) return false;
-if(b && c.brand!==b) return false;
-if(cond && c.condition!==cond) return false;
-if(p){ if(p==='20000001' && Number(c.price)<=20000000) return false; if(p!=='20000001' && Number(c.price)>Number(p)) return false; }
-return true;
-});
-document.getElementById('carsGrid').innerHTML=list.map(c=>`<div class="card"><div class="card-img">${c.emoji}</div><div class="card-body"><span class="tag">${c.condition} • ${c.year||''}</span><h3>${c.title}</h3><p>📍 ${c.location} • 👤 ${c.name}</p><p>${c.desc||''}</p><div class="price">₦${Number(c.price).toLocaleString()}</div><div style="display:flex;gap:8px"><button class="btn view" onclick="alert('Seller: ${c.name}\\nPhone: ${c.phone}\\nCar: ${c.title}')">View Details</button><button class="btn contact" onclick="window.open('https://wa.me/234${String(c.phone).replace(/^0/,'')}?text='+encodeURIComponent('Hi, I am interested in your '+c.title+' on AXIOS'),'_blank')">WhatsApp</button></div></div></div>`).join('');
-document.getElementById('noCars').style.display=list.length?'none':'block';
-}
+let q=(document.getElementById('search').value||'').toLowerCase();let b=document.getElementById('filterBrand').value;let p=document.getElementById('filterPrice').value;let cond=document.getElementById('filterCondition').value;
+let list=cars.filter(c=>{if(q && !(c.title+' '+c.brand+' '+c.location).toLowerCase().includes(q))return false;if(b && c.brand!==b)return false;if(cond && c.condition!==cond)return false;if(p){if(p==='20000001' && Number(c.price)<=20000000)return false;if(p!=='20000001' && Number(c.price)>Number(p))return false;}return true;});
+document.getElementById('carsGrid').innerHTML=list.map(c=>`<div class="card"><div class="card-img">${c.image?`<img src="${c.image}" alt="${c.title}">`:c.emoji}</div><div class="card-body"><span class="tag">${c.condition} • ${c.year||''}</span><h3>${c.title}</h3><p>📍 ${c.location} • 👤 ${c.name}</p><p>${c.desc||''}</p><div class="price">₦${Number(c.price).toLocaleString()}</div><div style="display:flex;gap:8px"><button class="btn view" onclick="alert('Seller: ${c.name}\\nPhone: ${c.phone}\\nCar: ${c.title}')">View</button><button class="btn contact" onclick="window.open('https://wa.me/234${String(c.phone).replace(/^0/,'')}?text='+encodeURIComponent('Hi, I am interested in your '+c.title+' on AXIOS'),'_blank')">WhatsApp</button></div></div></div>`).join('');
+document.getElementById('noCars').style.display=list.length?'none':'block';}
 renderCars();
 </script>
 </body>
