@@ -1,27 +1,23 @@
-const nodemailer = require('nodemailer');
+const { sendEmail } = require('./send-email');
+const { verifyCar } = require('./verify-car');
 
-// Sends an authorised email from Axios Auto Systems.
-// All credentials are held securely in Vercel Environment Variables.
-// No credentials are to be stored in the source code or on GitHub.
-async function sendEmail(to, subject, text) {
-  const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: 465,
-    secure: true,
-    auth: {
-      user: process.env.SMTP_USER, // hello@axiosautosystems.com
-      pass: process.env.SMTP_PASS
+// Main entry point for Axios Auto Systems on Vercel.
+// Handles vehicle submissions, verification and notification.
+module.exports = async (req, res) => {
+  if (req.method === 'POST' && req.url === '/api/submit-car') {
+    const car = req.body;
+    const result = await verifyCar(car);
+
+    if (result.approved) {
+      // Notify the seller that the vehicle is now live
+      await sendEmail(car.sellerEmail, "Axios - Vehicle Approved", "Your vehicle has passed verification and is now live on the dealer's website.");
+      return res.json({ status: "LIVE", ...result });
+    } else {
+      // Notify the seller that the vehicle has been declined
+      await sendEmail(car.sellerEmail, "Axios - Vehicle Declined", "Your vehicle did not pass automatic verification.");
+      return res.json({ status: "REJECTED", ...result });
     }
-  });
+  }
 
-  await transporter.sendMail({
-    from: '"Axios Auto Systems" <hello@axiosautosystems.com>',
-    to,
-    subject,
-    text
-  });
-
-  return { success: true };
-}
-
-module.exports = { sendEmail };
+  return res.json({ message: "Axios Auto Systems API is running on Vercel" });
+};
