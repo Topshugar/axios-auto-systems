@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Dashboard - Axios Auto Systems</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0B1D3A; color: #fff; margin: 0; padding: 24px; text-align: centre; }
+    img { width: 100px; }
+    .gold { color: #C9A227; }
+    .card { background: #fff; color: #0B1D3A; padding: 24px; border-radius: 12px; max-width: 600px; margin: 20px auto; text-align: left; }
+    button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; background: #0B1D3A; color: #fff; font-weight: bold; cursor: pointer; border: none; font-size: 16px; }
+    button:hover { background: #C9A227; color: #0B1D3A; }
+    .badge { background: #e6f4ea; color: #137333; padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+    a { color: #C9A227; }
+  </style>
+</head>
+<body>
+  <!-- Header: Official Axios branding -->
+  <img src="/logo.svg" alt="Axios Auto Systems Logo" />
+  <h1>Buyer Dashboard</h1>
+  <p class="gold">Only verified vehicles are shown. Your money is protected.</p>
+
+  <div class="card">
+    <h2>Available Verified Vehicle</h2>
+    <p><span class="badge">✓ 100% VERIFIED BY AXIOS</span></p>
+    <p><strong>Vehicle:</strong> Example Vehicle - VIN Verified</p>
+    <p><strong>Status:</strong> Documents, Identity and Photographs all passed.</p>
+    <p><strong>Protection:</strong> Payment is held by the gateway until you confirm delivery.</p>
+
+    <!-- Buyer actions: Payment and delivery confirmation are handled securely -->
+    <button onclick="alert('In production, this will open the secure payment gateway (Stripe / Checkout.com) in the dealer\\'s name.')">Pay Securely via Gateway</button>
+    <button onclick="alert('Thank you. You have confirmed delivery. Funds will now be released to the seller.')">Confirm Vehicle Received</button>
+
+    <p><a href="/">Back to Home</a> | <a href="/seller.html">Seller Dashboard</a></p>
+  </div>
+
+  <p style="font-size: 14px; opacity: 0.8;">Powered by Axios Auto Systems - Worthy of Trust<br />hello@axiosautosystems.com</p>
+</body>
+</html>
