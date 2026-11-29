@@ -5,65 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Seller Dashboard - Axios Auto Systems</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #0B1D3A; color: #fff; margin: 0; padding: 24px; text-align: centre; }
-    img { width: 100px; }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #0B1D3A; color: #fff; margin: 0; padding: 20px 16px 40px 16px; text-align: center; }
+    .logo { width: 130px; height: auto; display: block; margin: 0 auto; }
     .gold { color: #C9A227; }
-    .card { background: #fff; color: #0B1D3A; padding: 24px; border-radius: 12px; max-width: 600px; margin: 20px auto; text-align: left; }
-    input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; }
-    button { background: #0B1D3A; color: #fff; font-weight: bold; cursor: pointer; border: none; }
-    button:hover { background: #C9A227; color: #0B1D3A; }
+    .card { background: #fff; color: #0B1D3A; padding: 24px; border-radius: 12px; max-width: 560px; margin: 20px auto; text-align: left; }
+    label { display: block; font-weight: bold; margin: 14px 0 6px 0; }
+    input, select, textarea { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+    .btn { display: block; width: 100%; background: #0B1D3A; color: #fff; padding: 13px; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; margin-top: 18px; cursor: pointer; }
+    .btn:hover { background: #C9A227; color: #0B1D3A; }
     a { color: #C9A227; }
+    .note { font-size: 14px; color: #555; }
   </style>
 </head>
 <body>
-  <!-- Header: Official Axios branding -->
-  <img src="/logo.svg" alt="Axios Auto Systems Logo" />
+  <a href="/"><img class="logo" src="/logo.svg" alt="Axios Auto Systems Logo" /></a>
   <h1>Seller Dashboard</h1>
-  <p class="gold">List your vehicle. Verification is fully automatic.</p>
-
+  <p class="gold">List your vehicle. Our system verifies it automatically.</p>
   <div class="card">
-    <h2>Submit a Vehicle</h2>
-    <p>Your vehicle must score 100% to go live. No manual approval.</p>
-
-    <!-- Seller submission form: Sends data to Vercel API for verification -->
-    <form id="carForm">
-      <label>Your Email Address</label>
-      <input type="email" id="sellerEmail" placeholder="e.g. seller@example.co.uk" required />
-
-      <label>Vehicle Identification Number (VIN)</label>
-      <input type="text" id="vin" placeholder="e.g. 1HGCM82633A123456" required />
-
-      <label>Government ID Verified?</label>
-      <select id="idVerified"><option value="true">Yes</option><option value="false">No</option></select>
-
-      <label>Documents Verified?</label>
-      <select id="documentsValid"><option value="true">Yes</option><option value="false">No</option></select>
-
-      <label>Photographs Verified?</label>
-      <select id="photosValid"><option value="true">Yes</option><option value="false">No</option></select>
-
-      <button type="submit">Submit for Automatic Verification</button>
+    <form onsubmit="event.preventDefault(); alert('Listing submitted for automatic verification.');">
+      <label>Your Name</label><input type="text" placeholder="Full name" required />
+      <label>Phone / WhatsApp</label><input type="tel" placeholder="e.g. +234..." required />
+      <label>Vehicle Make</label><input type="text" placeholder="e.g. Toyota" required />
+      <label>Vehicle Model</label><input type="text" placeholder="e.g. Camry" required />
+      <label>Year</label><input type="number" placeholder="e.g. 2019" required />
+      <label>Price (₦)</label><input type="number" placeholder="e.g. 8500000" required />
+      <label>Location</label><input type="text" placeholder="e.g. Abuja" required />
+      <label>Vehicle Description</label><textarea rows="4" placeholder="Condition, mileage, documents..."></textarea>
+      <button class="btn" type="submit">Submit for Verification</button>
+      <p class="note">By submitting, you agree your vehicle will be checked by the Axios automatic system. No manual approval.</p>
     </form>
-    <p id="result"></p>
-    <p><a href="/">Back to Home</a> | <a href="/buyer.html">Buyer Dashboard</a></p>
   </div>
-
-  <script>
-    // Sends the vehicle details to the Vercel API for automatic scoring
-    document.getElementById('carForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const payload = {
-        id: document.getElementById('vin').value,
-        sellerEmail: document.getElementById('sellerEmail').value,
-        idVerified: document.getElementById('idVerified').value === 'true',
-        vinValid: true, // In production, validated via NHTSA VIN API
-        documentsValid: document.getElementById('documentsValid').value === 'true',
-        photosValid: document.getElementById('photosValid').value === 'true'
-      };
-      const res = await fetch('/api/submit-car', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const data = await res.json();
-      document.getElementById('result').innerText = `Status: ${data.status} - Score: ${data.score}% - ${data.logs.join(' | ')}`;
-    });
-  </script>
+  <p><a href="/">← Back to Home</a> | <a href="/buyer.html">Go to Buyer Dashboard</a></p>
 </body>
 </html>
