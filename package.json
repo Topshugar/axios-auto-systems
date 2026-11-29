@@ -1,0 +1,10 @@
+{
+  "name": "axios-auto-systems",
+  "version": "1.0.0",
+  "description": "Axios Auto Systems - Worthy of Trust",
+  "main": "api/index.js",
+  "dependencies": {
+    "nodemailer": "^6.9.14",
+    "pg": "^8.12.0"
+  }
+}
