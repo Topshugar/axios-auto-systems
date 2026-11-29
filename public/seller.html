@@ -6,36 +6,96 @@
   <title>Seller Dashboard - Axios Auto Systems</title>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; background: #0B1D3A; color: #fff; margin: 0; padding: 20px 16px 40px 16px; text-align: center; }
-    .logo { width: 130px; height: auto; display: block; margin: 0 auto; }
+    body { font-family: Arial, sans-serif; background: #0B1D3A; color: #fff; margin: 0; padding: 20px 16px 40px; text-align: center; }
+    .top { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .logo-wrap { background: #fff; width: 110px; padding: 10px; border-radius: 12px; }
+    .logo { width: 100%; height: auto; display: block; }
     .gold { color: #C9A227; }
-    .card { background: #fff; color: #0B1D3A; padding: 24px; border-radius: 12px; max-width: 560px; margin: 20px auto; text-align: left; }
-    label { display: block; font-weight: bold; margin: 14px 0 6px 0; }
-    input, select, textarea { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
-    .btn { display: block; width: 100%; background: #0B1D3A; color: #fff; padding: 13px; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; margin-top: 18px; cursor: pointer; }
+    .wrap { max-width: 640px; margin: 20px auto 0; text-align: left; }
+    .card { background: #fff; color: #0B1D3A; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+    label { display: block; font-weight: bold; margin: 12px 0 4px; font-size: 14px; }
+    input, select, textarea { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; font-family: Arial; }
+    .btn { display: block; width: 100%; background: #0B1D3A; color: #fff; padding: 13px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 16px; cursor: pointer; }
     .btn:hover { background: #C9A227; color: #0B1D3A; }
-    a { color: #C9A227; }
-    .note { font-size: 14px; color: #555; }
+    .listing { border: 1px solid #e5e5e5; border-radius: 10px; padding: 14px; margin-top: 12px; }
+    .badge { display: inline-block; background: #e8f5e9; color: #1b5e20; padding: 4px 8px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+    .badge.pending { background: #fff3e0; color: #e65100; }
+    .muted { color: #666; font-size: 13px; }
+    a { color: #fff; }
+    .nav { margin-top: 10px; font-size: 14px; }
+    .nav a { color: #C9A227; font-weight: bold; text-decoration: none; }
   </style>
 </head>
 <body>
-  <a href="/"><img class="logo" src="/logo.svg" alt="Axios Auto Systems Logo" /></a>
-  <h1>Seller Dashboard</h1>
-  <p class="gold">List your vehicle. Our system verifies it automatically.</p>
-  <div class="card">
-    <form onsubmit="event.preventDefault(); alert('Listing submitted for automatic verification.');">
-      <label>Your Name</label><input type="text" placeholder="Full name" required />
-      <label>Phone / WhatsApp</label><input type="tel" placeholder="e.g. +234..." required />
-      <label>Vehicle Make</label><input type="text" placeholder="e.g. Toyota" required />
-      <label>Vehicle Model</label><input type="text" placeholder="e.g. Camry" required />
-      <label>Year</label><input type="number" placeholder="e.g. 2019" required />
-      <label>Price (₦)</label><input type="number" placeholder="e.g. 8500000" required />
-      <label>Location</label><input type="text" placeholder="e.g. Abuja" required />
-      <label>Vehicle Description</label><textarea rows="4" placeholder="Condition, mileage, documents..."></textarea>
-      <button class="btn" type="submit">Submit for Verification</button>
-      <p class="note">By submitting, you agree your vehicle will be checked by the Axios automatic system. No manual approval.</p>
-    </form>
+  <div class="top">
+    <div class="logo-wrap"><svg class="logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 18 L158 138 H132 L100 68 L68 138 H42 Z" fill="#0B1D3A"/><path d="M100 95 L112 118 H88 Z" fill="white"/><path d="M128 82 L148 103 L183 60" fill="none" stroke="#C9A227" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 158 L48 146 H152 L172 158 L164 172 H36 Z" fill="#0B1D3A"/><circle cx="64" cy="172" r="10" fill="white" stroke="#0B1D3A" stroke-width="4"/><circle cx="136" cy="172" r="10" fill="white" stroke="#0B1D3A" stroke-width="4"/><text x="100" y="196" text-anchor="middle" font-family="Arial" font-size="13" font-weight="900" letter-spacing="2" fill="#0B1D3A">AXIOS AUTO SYSTEMS</text></svg></div>
+    <div style="text-align:left;"><h1 style="margin:0;font-size:26px;">Seller Dashboard</h1><p class="gold" style="margin:4px 0 0;">List your vehicle - verified automatically</p></div>
   </div>
-  <p><a href="/">← Back to Home</a> | <a href="/buyer.html">Go to Buyer Dashboard</a></p>
+  <p class="nav"><a href="/index.html">← Home</a> | <a href="/buyer.html">Go to Buyer Dashboard →</a></p>
+
+  <div class="wrap">
+    <div class="card">
+      <h2 style="margin:0 0 4px;">List a Vehicle</h2>
+      <p class="muted" style="margin:0;">Fill all fields. Verification is automatic.</p>
+      <form id="form">
+        <label>Your Name</label><input id="name" required placeholder="e.g. John Doe" />
+        <label>Phone / WhatsApp</label><input id="phone" required placeholder="e.g. 0803 123 4567" />
+        <label>Vehicle Title</label><input id="title" required placeholder="e.g. 2019 Toyota Camry" />
+        <label>Price (₦)</label><input id="price" type="number" required placeholder="e.g. 8500000" />
+        <label>Location</label><input id="location" required placeholder="e.g. Abuja, FCT" />
+        <label>VIN / Chassis Number</label><input id="vin" required placeholder="17 characters" />
+        <label>Description</label><textarea id="desc" rows="3" placeholder="Condition, mileage, features..."></textarea>
+        <label>Photo Link (optional)</label><input id="photo" placeholder="Paste image link" />
+        <button class="btn" type="submit">Submit for Verification →</button>
+      </form>
+      <p id="msg" style="font-weight:bold;"></p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0;">My Listings</h2>
+      <p class="muted">Listings are saved on this device for demo.</p>
+      <div id="listings"></div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'axios_listings';
+    function getListings(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
+    function save(l){ localStorage.setItem(KEY, JSON.stringify(l)); }
+    function render(){
+      const listings = getListings();
+      const el = document.getElementById('listings');
+      if(!listings.length){ el.innerHTML = '<p class="muted">No listings yet. List your first vehicle above.</p>'; return; }
+      el.innerHTML = listings.map((v,i)=>`
+        <div class="listing">
+          <strong>${v.title}</strong> <span class="badge ${v.status==='Verified'?'':'pending'}">${v.status==='Verified'?'✓ Verified':'⏳ Pending Verification'}</span>
+          <p style="margin:6px 0;">₦${Number(v.price).toLocaleString()} • ${v.location}</p>
+          <p class="muted" style="margin:0;">${v.desc||''} • VIN: ${v.vin} • Seller: ${v.name} • ${v.phone}</p>
+          ${v.photo?`<p><a href="${v.photo}" target="_blank" style="color:#0B1D3A;">View Photo →</a></p>`:''}
+          <button onclick="del(${i})" style="background:#fff;border:1px solid #ccc;padding:6px 10px;border-radius:6px;cursor:pointer;margin-top:8px;">Delete</button>
+        </div>`).join('');
+    }
+    function del(i){ const l=getListings(); l.splice(i,1); save(l); render(); }
+    document.getElementById('form').addEventListener('submit', e=>{
+      e.preventDefault();
+      const v = {
+        name: document.getElementById('name').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        title: document.getElementById('title').value.trim(),
+        price: document.getElementById('price').value.trim(),
+        location: document.getElementById('location').value.trim(),
+        vin: document.getElementById('vin').value.trim(),
+        desc: document.getElementById('desc').value.trim(),
+        photo: document.getElementById('photo').value.trim(),
+        status: document.getElementById('vin').value.trim().length >= 11 ? 'Verified' : 'Pending',
+        date: new Date().toLocaleString()
+      };
+      const l = getListings(); l.unshift(v); save(l); render();
+      document.getElementById('msg').textContent = v.status==='Verified' ? '✓ Verified automatically! Your vehicle is now live for buyers.' : 'Submitted. Add full VIN (11+ chars) for auto-verification.';
+      document.getElementById('msg').style.color = v.status==='Verified' ? 'green' : '#e65100';
+      e.target.reset();
+    });
+    render();
+  </script>
 </body>
 </html>
