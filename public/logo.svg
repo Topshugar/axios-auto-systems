@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <!-- Background -->
+  <rect width="220" height="220" rx="40" fill="#0A1931"/>
+
+  <!-- Gold Shield -->
+  <path d="M110 25 L170 50 V110 C170 150 145 175 110 195 C75 175 50 150 50 110 V50 Z" fill="none" stroke="#D4AF37" stroke-width="5"/>
+
+  <!-- Letter A - Axios -->
+  <path d="M110 60 L145 135 H128 L110 95 L92 135 H75 Z" fill="#FFFFFF"/>
+  <rect x="100" y="118" width="20" height="8" rx="2" fill="#D4AF37"/>
+
+  <!-- Checkmark - Verified -->
+  <path d="M95 148 L108 160 L128 138" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Car Silhouette - Auto Systems -->
+  <path d="M55 178 Q70 165 85 168 L95 170 Q110 173 125 170 L135 168 Q150 165 165 178 L165 185 H55 Z" fill="#D4AF37"/>
+  <circle cx="80" cy="186" r="5" fill="#0A1931"/>
+  <circle cx="140" cy="186" r="5" fill="#0A1931"/>
+
+  <!-- Text -->
+  <text x="110" y="212" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">AXIOS AUTO</text>
+</svg>
