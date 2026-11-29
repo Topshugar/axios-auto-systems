@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Dashboard - Axios Auto Systems</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0B1D3A; color: #fff; margin: 0; padding: 24px; text-align: centre; }
+    img { width: 100px; }
+    .gold { color: #C9A227; }
+    .card { background: #fff; color: #0B1D3A; padding: 24px; border-radius: 12px; max-width: 600px; margin: 20px auto; text-align: left; }
+    input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; }
+    button { background: #0B1D3A; color: #fff; font-weight: bold; cursor: pointer; border: none; }
+    button:hover { background: #C9A227; color: #0B1D3A; }
+    a { color: #C9A227; }
+  </style>
+</head>
+<body>
+  <!-- Header: Official Axios branding -->
+  <img src="/logo.svg" alt="Axios Auto Systems Logo" />
+  <h1>Seller Dashboard</h1>
+  <p class="gold">List your vehicle. Verification is fully automatic.</p>
+
+  <div class="card">
+    <h2>Submit a Vehicle</h2>
+    <p>Your vehicle must score 100% to go live. No manual approval.</p>
+
+    <!-- Seller submission form: Sends data to Vercel API for verification -->
+    <form id="carForm">
+      <label>Your Email Address</label>
+      <input type="email" id="sellerEmail" placeholder="e.g. seller@example.co.uk" required />
+
+      <label>Vehicle Identification Number (VIN)</label>
+      <input type="text" id="vin" placeholder="e.g. 1HGCM82633A123456" required />
+
+      <label>Government ID Verified?</label>
+      <select id="idVerified"><option value="true">Yes</option><option value="false">No</option></select>
+
+      <label>Documents Verified?</label>
+      <select id="documentsValid"><option value="true">Yes</option><option value="false">No</option></select>
+
+      <label>Photographs Verified?</label>
+      <select id="photosValid"><option value="true">Yes</option><option value="false">No</option></select>
+
+      <button type="submit">Submit for Automatic Verification</button>
+    </form>
+    <p id="result"></p>
+    <p><a href="/">Back to Home</a> | <a href="/buyer.html">Buyer Dashboard</a></p>
+  </div>
+
+  <script>
+    // Sends the vehicle details to the Vercel API for automatic scoring
+    document.getElementById('carForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        id: document.getElementById('vin').value,
+        sellerEmail: document.getElementById('sellerEmail').value,
+        idVerified: document.getElementById('idVerified').value === 'true',
+        vinValid: true, // In production, validated via NHTSA VIN API
+        documentsValid: document.getElementById('documentsValid').value === 'true',
+        photosValid: document.getElementById('photosValid').value === 'true'
+      };
+      const res = await fetch('/api/submit-car', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json();
+      document.getElementById('result').innerText = `Status: ${data.status} - Score: ${data.score}% - ${data.logs.join(' | ')}`;
+    });
+  </script>
+</body>
+</html>
