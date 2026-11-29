@@ -1,21 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="280" height="280" role="img" aria-label="Axios Auto Systems Logo">
-  <!-- Background - white so it pops on navy site -->
-  <rect width="200" height="200" rx="18" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E9C46A"/>
+      <stop offset="50%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#9A7B1A"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#16265C"/>
+      <stop offset="100%" stop-color="#0B1D3A"/>
+    </linearGradient>
+  </defs>
 
-  <!-- Big Navy A -->
-  <path d="M100 18 L158 138 H132 L100 68 L68 138 H42 Z" fill="#0B1D3A"/>
+  <rect width="800" height="620" fill="white"/>
 
-  <!-- Inner cut for A -->
-  <path d="M100 95 L112 118 H88 Z" fill="white"/>
+  <!-- ELEGANT A -->
+  <!-- Left thin leg -->
+  <path d="M270 400 L375 110 L382 110 L382 125 L292 375 Q290 390 305 395 L335 400 L270 400 Z" fill="url(#navy)"/>
+  <!-- Right thick leg -->
+  <path d="M375 110 L415 110 L500 375 Q505 390 520 395 L550 400 L435 400 L435 390 L450 385 L410 250 L375 110 Z" fill="url(#navy)"/>
+  <!-- Right leg lower part -->
+  <path d="M435 260 L470 260 L525 400 L435 400 Z" fill="url(#navy)"/>
 
-  <!-- Gold Checkmark -->
-  <path d="M128 82 L148 103 L183 60" fill="none" stroke="#C9A227" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- GOLD CHECK / SWOOSH -->
+  <path d="M335 295 Q370 285 385 310 Q395 330 380 345 Q420 300 560 200 Q470 250 410 315 Q395 335 380 365 L370 340 Q355 315 335 295 Z" fill="url(#gold)"/>
+  <path d="M380 365 Q410 320 560 200 Q480 260 410 315 Q390 340 380 365 Z" fill="url(#gold)"/>
 
-  <!-- Car Silhouette -->
-  <path d="M28 158 L48 146 H152 L172 158 L164 172 H36 Z" fill="#0B1D3A"/>
-  <circle cx="64" cy="172" r="10" fill="white" stroke="#0B1D3A" stroke-width="4"/>
-  <circle cx="136" cy="172" r="10" fill="white" stroke="#0B1D3A" stroke-width="4"/>
+  <!-- SLEEK CAR -->
+  <g fill="url(#navy)">
+    <path d="M140 490 Q220 465 300 455 Q380 440 450 445 Q520 450 590 470 Q660 485 695 505 Q705 515 695 525 Q700 535 680 540 L640 540 Q640 500 600 500 Q560 500 560 540 L300 540 Q300 500 260 500 Q220 500 220 540 L165 540 Q135 530 130 510 Q125 500 140 490 Z"/>
+    <!-- Window -->
+    <path d="M320 458 Q380 445 440 448 Q500 452 530 468 L480 475 Q430 480 370 475 Q330 472 320 458 Z" fill="white"/>
+    <!-- Body highlight -->
+    <path d="M260 490 Q380 482 540 495 Q470 505 340 505 Q260 503 260 490 Z" fill="white" opacity="0.9"/>
+    <path d="M310 520 Q420 512 510 522 Q420 532 310 528 Z" fill="white" opacity="0.9"/>
+  </g>
 
-  <!-- Text -->
-  <text x="100" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="900" letter-spacing="2" fill="#0B1D3A">AXIOS AUTO SYSTEMS</text>
+  <!-- Wheels -->
+  <g>
+    <circle cx="260" cy="520" r="32" fill="white" stroke="#0B1D3A" stroke-width="3"/>
+    <circle cx="260" cy="520" r="4" fill="#0B1D3A"/>
+    <path d="M260 520 L275 495 Q282 510 260 520 Z" fill="#0B1D3A"/>
+    <circle cx="600" cy="520" r="32" fill="white" stroke="#0B1D3A" stroke-width="3"/>
+    <circle cx="600" cy="520" r="4" fill="#0B1D3A"/>
+    <path d="M600 520 L615 495 Q622 510 600 520 Z" fill="#0B1D3A"/>
+  </g>
+
+  <!-- TEXT -->
+  <text x="400" y="595" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" letter-spacing="10" fill="#0B1D3A">AXIOS AUTO SYSTEMS</text>
 </svg>
