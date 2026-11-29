@@ -1,36 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="680" viewBox="0 0 600 680">
-  <!-- Background: Transparent - Navy page shows through, same as approved image -->
-  <defs>
-    <!-- Gold gradient: Matches the gold shield and gold tick in approved image -->
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E9C46A"/>
-      <stop offset="50%" stop-color="#D4A94E"/>
-      <stop offset="100%" stop-color="#C9A227"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Outer shield: Thick gold outline -->
-  <path d="M300 20 L495 75 V285 C495 420 405 515 300 575 C195 515 105 420 105 285 V75 Z" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linejoin="round"/>
-
-  <!-- Inner shield: Thin gold outline -->
-  <path d="M300 48 L465 95 V285 C465 400 385 485 300 542 C215 485 135 400 135 285 V95 Z" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.8"/>
-
-  <!-- Letter A: Bold white, centre of shield -->
-  <path d="M175 415 L285 140 H315 L425 415 H360 L300 250 L240 415 Z" fill="#FFFFFF"/>
-  <!-- Leg of A - bottom left cut by tick, kept as in approved image -->
-  <path d="M175 415 L205 415 L225 360 L190 360 Z" fill="#FFFFFF"/>
-
-  <!-- Gold tick: Swooping checkmark across the A - verification symbol -->
-  <path d="M130 345 C180 360 210 385 230 410 C280 360 380 300 480 230 C380 280 280 340 225 385 C205 360 170 345 130 345 Z" fill="url(#gold)"/>
-
-  <!-- Car silhouette: Small white outline car at bottom of shield -->
-  <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M235 495 C245 478 265 472 285 472 L310 472 C330 472 345 478 360 485 L375 490 L375 500 L235 500 Z"/>
-    <path d="M245 500 L245 490 M355 500 L355 490"/>
-    <circle cx="265" cy="500" r="10" fill="#0B1D3A"/>
-    <circle cx="335" cy="500" r="10" fill="#0B1D3A"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="640" viewBox="0 0 600 640">
+  <!-- AXIOS AUTO SYSTEMS - FINAL AGREED LOGO - FOR NAVY BACKGROUND -->
+  <!-- Shield: Outer gold outline -->
+  <path d="M300 20 L500 75 V295 C500 430 405 525 300 585 C195 525 100 430 100 295 V75 Z" fill="none" stroke="#C9A227" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Shield: Inner thin gold outline -->
+  <path d="M300 45 L475 92 V295 C475 415 390 500 300 555 C210 500 125 415 125 295 V92 Z" fill="none" stroke="#C9A227" stroke-width="2.5" opacity="0.7"/>
+  <!-- Letter A: White, thick, bold -->
+  <path d="M175 365 L300 110 L425 365" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crossbar of A: White -->
+  <path d="M222 285 H378" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
+  <!-- Gold Tick: Verification swoosh -->
+  <path d="M180 380 L290 490 L480 215" fill="none" stroke="#C9A227" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Car silhouette: White outline at bottom of shield -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M205 450 L232 410 H368 L395 450"/>
+    <path d="M205 450 H395 V472 H205 Z"/>
+    <circle cx="252" cy="472" r="14" fill="#0B1D3A"/>
+    <circle cx="348" cy="472" r="14" fill="#0B1D3A"/>
   </g>
-
-  <!-- Text: White, bold, spaced - AXIOS AUTO SYSTEMS -->
-  <text x="300" y="640" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="4">AXIOS AUTO SYSTEMS</text>
+  <!-- Brand text -->
+  <text x="300" y="630" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="bold" fill="#FFFFFF" text-anchor="middle" letter-spacing="4">AXIOS AUTO SYSTEMS</text>
 </svg>
