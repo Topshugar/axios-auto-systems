@@ -7,7 +7,8 @@
   <style>
     /* Main page styling: Navy background with gold accent for premium trust */
     body { font-family: Arial, sans-serif; text-align: center; background: #0B1D3A; color: #fff; margin: 0; padding: 40px; }
-    img { width: 140px; }
+    /* Logo styling: Logo has a transparent background, so it sits cleanly on navy */
+    .logo { width: 170px; height: auto; display: block; margin: 0 auto 10px auto; }
     .gold { color: #C9A227; }
     .card { background: #fff; color: #0B1D3A; padding: 24px; border-radius: 12px; max-width: 560px; margin: 24px auto; }
     .card a { color: #0B1D3A; font-weight: bold; text-decoration: none; }
@@ -17,12 +18,13 @@
   </style>
 </head>
 <body>
-  <!-- Header: Displays the official Axios Auto Systems logo -->
-  <img src="/logo.svg" alt="Axios Auto Systems Logo" />
+  <!-- Header: Displays the official agreed Axios Auto Systems logo -->
+  <!-- Logo file: /public/logo.svg - Shield, A, gold tick and car silhouette -->
+  <img class="logo" src="/logo.svg" alt="Axios Auto Systems Logo" />
   <h1>Axios Auto Systems</h1>
   <p class="gold">Worthy of Trust - Every Vehicle Verified Automatically</p>
 
-  <!-- Main Card: Replaced with dashboard navigation -->
+  <!-- Main Card: Dashboard navigation -->
   <div class="card">
     <h2>Welcome</h2>
     <p>Every vehicle on this platform has passed automatic verification. No manual approval. No favouritism.</p>
