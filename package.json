@@ -1,10 +1,12 @@
 {
   "name": "axios-auto-systems",
   "version": "1.0.0",
-  "description": "Axios Auto Systems - Worthy of Trust",
-  "main": "api/index.js",
+  "description": "Axios Auto Systems - Built by Axios, Owned by Dealer",
+  "type": "module",
+  "scripts": { "dev": "vercel dev" },
   "dependencies": {
     "nodemailer": "^6.9.14",
-    "pg": "^8.12.0"
+    "pg": "^8.12.0",
+    "stripe": "^16.0.0"
   }
 }
