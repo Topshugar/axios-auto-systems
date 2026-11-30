@@ -3,76 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AXIOS AUTO SYSTEMS — Buy & Sell Cars</title>
+<title>AXIOS AUTO SYSTEMS — Buy & Sell Cars With Confidence</title>
+<meta name="description" content="Axios Auto Systems - Worthy of Trust. Buy verified cars in USD. Payment held until delivery confirmed.">
 <link rel="icon" href="logo.svg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-:root{--navy:#0B1D3A;--gold:#C9A227;--light:#F6F7F9;--muted:#6B7280}
+:root{--navy:#0B1D3A;--navy2:#16265C;--gold:#C9A227;--gold2:#E9C46A;--light:#F6F7F9;--muted:#6B7280}
 body{background:var(--light);color:var(--navy)}
-header{background:var(--navy);color:#fff;padding:16px 20px;position:sticky;top:0}
+header{background:#fff;border-bottom:1px solid #E5E7EB;padding:12px 20px;position:sticky;top:0;z-index:10}
 .nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.brand img{width:44px;height:44px;background:#fff;border-radius:10px;padding:2px}
-.brand b{font-size:22px;letter-spacing:2px}
-.brand span{display:block;font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+.brand img{width:72px;height:56px;object-fit:contain}
+.brand b{font-size:24px;letter-spacing:4px;font-weight:400}
+.brand span{display:block;font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700}
 .nav-links{display:flex;gap:8px;flex-wrap:wrap}
-.nav-links a{border:1px solid #2A3F66;color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
-.nav-links a.active,.nav-links a:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-.hero{max-width:1100px;margin:30px auto;padding:0 20px;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
-.hero-text{flex:1;min-width:280px}
-.hero-text h1{font-size:44px;line-height:1.05}
+.nav-links a{border:1px solid #E5E7EB;color:var(--navy);padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;background:#fff}
+.nav-links a.active,.nav-links a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.nav-links a.gold{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.hero{max-width:1100px;margin:28px auto;padding:0 20px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.hero-text{flex:1;min-width:300px}
+.hero-text .badge{display:inline-block;background:#FEF3C7;color:#92400E;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1px}
+.hero-text h1{font-size:48px;line-height:1.02;font-weight:800;margin:14px 0}
 .hero-text h1 em{color:var(--gold);font-style:normal}
-.hero-text p{color:var(--muted);margin:14px 0 20px;line-height:1.6}
-.btn{display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:800;margin-right:10px}
+.hero-text p{color:var(--muted);line-height:1.65;margin-bottom:20px}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:800;margin-right:10px;margin-bottom:10px}
 .btn-gold{background:var(--gold);color:var(--navy)}
 .btn-navy{background:var(--navy);color:#fff}
-.hero-card{flex:1;min-width:280px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.grid{max-width:1100px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.hero-logo{flex:1;min-width:300px;background:#fff;border-radius:22px;padding:18px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.hero-logo img{width:100%;max-width:420px}
+.hero-logo h3{margin-top:6px}
+.hero-logo p{color:var(--muted);font-size:14px;margin:6px 0 14px}
+.stats{display:flex;gap:10px;margin-top:16px}
+.stat{flex:1;background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:22px;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.trust{max-width:1100px;margin:10px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.trust-card{background:#fff;border-radius:16px;padding:18px}
+.trust-card b{display:block;margin-bottom:6px}
+.trust-card p{color:var(--muted);font-size:13px;line-height:1.5}
+.section{max-width:1100px;margin:26px auto;padding:0 20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-head a{color:var(--navy);font-weight:800;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
 .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06)}
-.card-img{height:150px;background:linear-gradient(135deg,#0B1D3A,#1E3A6E);display:flex;align-items:center;justify-content:center;font-size:60px}
+.card-img{height:190px;background:linear-gradient(135deg,#16265C,#0B1D3A);display:flex;align-items:center;justify-content:center;font-size:64px;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover}
 .card-body{padding:16px}
-.price{font-size:19px;font-weight:900;margin:8px 0}
-footer{background:var(--navy);color:#fff;text-align:center;padding:20px;margin-top:30px}
+.price{font-size:21px;font-weight:900;margin:8px 0}
+.price small{font-size:12px;color:#6B7280;font-weight:700}
+.tag{display:inline-block;background:#FEF3C7;color:#92400E;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.verified{display:inline-block;background:#D1FAE5;color:#065F46;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;margin-left:6px}
+.card-btn{display:block;text-align:center;background:var(--navy);color:#fff;padding:11px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:10px}
+.empty{background:#fff;border:2px dashed #D1D5DB;border-radius:16px;padding:30px;text-align:center;color:var(--muted)}
+.how{background:#fff;border-radius:18px;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.how div b{font-size:28px;color:var(--gold);display:block}
+.how div h3{margin:6px 0}
+.how div p{color:var(--muted);font-size:13px;line-height:1.5}
+footer{background:var(--navy);color:#fff;text-align:center;padding:24px 20px;margin-top:30px}
 footer span{color:var(--gold)}
+footer a{color:#fff}
+@media(max-width:640px){.hero-text h1{font-size:34px}.brand img{width:58px;height:45px}}
 </style>
 </head>
 <body>
+
 <header><div class="nav">
-<a class="brand" href="index.html"><img src="logo.svg" alt="AXIOS"><div><b>AXIOS</b><span>AUTO SYSTEMS</span></div></a>
+<!-- AGREED LOGO - uses logo.svg exactly as agreed -->
+<a class="brand" href="index.html"><img src="logo.svg" alt="AXIOS AUTO SYSTEMS"><div><b>AXIOS</b><span>AUTO SYSTEMS</span></div></a>
 <div class="nav-links">
 <a href="index.html" class="active">Home</a>
 <a href="buyer.html">🛒 I'm a Buyer</a>
 <a href="seller.html">💰 I'm a Seller</a>
-</div></div></header>
+<a href="admin.html">Admin</a>
+</div>
+</div></header>
 
 <section class="hero">
 <div class="hero-text">
+<span class="badge">AXIOS = WORTHY OF TRUST • GREEK</span>
 <h1>Buy Your Next Car<br><em>With Confidence.</em></h1>
-<p>Verified sellers. Clear prices. No stress. Browse real cars from trusted sellers on AXIOS AUTO SYSTEMS.</p>
-<a class="btn btn-gold" href="buyer.html">Browse Cars →</a>
+<p>Every car is auto-verified to 100% — ID, VIN, Title, Photos, Video. No human approve button. Payment in <b>USD</b> is held by the gateway until you confirm delivery.</p>
+<a class="btn btn-gold" href="buyer.html">Browse Verified Cars →</a>
 <a class="btn btn-navy" href="seller.html">Sell Your Car →</a>
+<div class="stats">
+<div class="stat"><b id="totalCars">0</b><span>Verified Cars</span></div>
+<div class="stat"><b>100%</b><span>Auto-Verified</span></div>
+<div class="stat"><b>USD</b><span>Secure Payment</span></div>
 </div>
-<div class="hero-card">
-<h3>🔥 Featured Cars</h3>
-<p style="color:#6B7280;font-size:14px;margin:8px 0">Latest listings from our sellers.</p>
-<p style="font-size:28px;font-weight:900"><span id="totalCars">0</span> Cars Listed</p>
-<p style="color:#6B7280;font-size:13px">Updated live when a seller posts.</p>
+</div>
+
+<div class="hero-logo">
+<!-- AGREED LOGO - large display -->
+<img src="logo.svg" alt="AXIOS AUTO SYSTEMS Logo">
+<h3>Verified. Secured. Trusted.</h3>
+<p>Built by Axios Auto Systems. Owned by the Dealer.</p>
+<a class="btn btn-navy" href="buyer.html" style="margin:0">Start Buying</a>
 </div>
 </section>
 
-<h2 style="max-width:1100px;margin:auto;padding:0 20px">Latest Cars</h2>
-<div id="carsGrid" class="grid"></div>
+<section class="trust">
+<div class="trust-card"><b>🔒 Payment Held in USD</b><p>Buyer pays → Gateway holds → Buyer confirms "Car Received" → Money releases to seller. No direct transfer.</p></div>
+<div class="trust-card"><b>🤖 Auto-Verification 100%</b><p>ID + VIN Decode + OCR Documents + 8 Photos + 30s Video + EXIF Check. Score must be 100% to go live.</p></div>
+<div class="trust-card"><b>📜 Audit Log</b><p>Every approval / rejection saved with time. No edit. Admin is view-only.</p></div>
+<div class="trust-card"><b>✉️ hello@axiosautosystems.com</b><p>Auto emails for registration, approval, payment and delivery.</p></div>
+</section>
 
-<footer>© 2026 <span>AXIOS AUTO SYSTEMS</span> — Buy & Sell With Confidence</footer>
+<section class="section">
+<div class="section-head"><h2>Latest Verified Cars</h2><a href="buyer.html">View all →</a></div>
+<div id="carsGrid" class="grid"></div>
+<div id="noCars" class="empty" style="display:none">No verified cars yet. Be the first seller.</div>
+</section>
+
+<section class="section">
+<div class="how">
+<div><b>01</b><h3>Seller Lists</h3><p>ID + VIN (17 chars) + Title + Registration + Inspection + 8 Photos + 30s Video + Bank = ID name.</p></div>
+<div><b>02</b><h3>System Verifies</h3><p>Auto-scoring runs. 100% = LIVE. Less = auto-reject. No human can override.</p></div>
+<div><b>03</b><h3>Buyer Pays in USD</h3><p>Via Stripe / Checkout.com / Adyen / PayPal Pro. Gateway holds the money.</p></div>
+<div><b>04</b><h3>Buyer Confirms</h3><p>Buyer clicks "Car Received" → Money releases to seller in USD.</p></div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 <span>AXIOS AUTO SYSTEMS</span> — Worthy of Trust</p>
+<p style="font-size:13px;color:#CBD5E1;margin-top:8px"><a href="#">Terms</a> • <a href="#">Privacy Policy</a> • <a href="#">Refund Policy</a> • <a href="#">Seller Agreement</a></p>
+<p style="font-size:12px;color:#94A3B8;margin-top:8px">Hosting: Vercel • Domain: axiosautosystems.com • Gateway account in Dealer's company name</p>
+</footer>
+
 <script>
-let defaultCars=[
-{id:1,title:"Toyota Camry 2021",brand:"Toyota",price:12500000,condition:"Foreign Used",year:2021,location:"Lagos",name:"Axios Showroom",phone:"08030000000",desc:"Very clean, leather seats.",emoji:"🚗"},
-{id:2,title:"Lexus RX 350 2019",brand:"Lexus",price:28500000,condition:"Foreign Used",year:2019,location:"Abuja",name:"Axios Showroom",phone:"08030000000",desc:"Full option, sunroof.",emoji:"🚙"},
-{id:3,title:"Honda Accord 2018",brand:"Honda",price:8900000,condition:"Locally Used",year:2018,location:"Port Harcourt",name:"Axios Showroom",phone:"08030000000",desc:"Neatly used, buy and drive.",emoji:"🚗"}
-];
-let cars=JSON.parse(localStorage.getItem('axios_cars')||'null')||defaultCars;
-document.getElementById('totalCars').textContent=cars.length;
-document.getElementById('carsGrid').innerHTML=cars.slice(0,6).map(c=>`<div class="card"><div class="card-img">${c.emoji}</div><div class="card-body"><h3>${c.title}</h3><p>📍 ${c.location} • ${c.condition}</p><div class="price">₦${Number(c.price).toLocaleString()}</div><a class="btn btn-navy" style="padding:10px 16px" href="buyer.html">View →</a></div></div>`).join('');
+function moneyUSD(n){ return "$" + Number(n).toLocaleString() + " USD"; }
+async function load(){
+  let cars = [];
+  try{
+    const r = await fetch('/api/cars');
+    cars = await r.json();
+  }catch(e){
+    cars = [
+      {id:1,title:"Toyota Camry 2021",brand:"Toyota",price:12500,condition:"Foreign Used",year:2021,location:"Lagos",description:"Very clean, leather seats.",photos:[],vin:"JT2BG22K5V0123456",verification_score:100},
+      {id:2,title:"Lexus RX 350 2019",brand:"Lexus",price:28500,condition:"Foreign Used",year:2019,location:"Abuja",description:"Full option, sunroof.",photos:[],vin:"JTJBARBZ2K2000001",verification_score:100},
+      {id:3,title:"Honda Accord 2018",brand:"Honda",price:8900,condition:"Locally Used",year:2018,location:"Port Harcourt",description:"Neatly used.",photos:[],vin:"1HGCR2F30JA000001",verification_score:100}
+    ];
+  }
+  document.getElementById('totalCars').textContent = cars.length;
+  document.getElementById('carsGrid').innerHTML = cars.slice(0,6).map(c=>`
+    <div class="card">
+      <div class="card-img">${c.photos && c.photos[0] ? `<img src="${c.photos[0]}" alt="${c.title}">` : '🚗'}</div>
+      <div class="card-body">
+        <span class="tag">${c.condition} • ${c.year||''}</span><span class="verified">✓ Verified 100%</span>
+        <h3 style="margin-top:8px">${c.title}</h3>
+        <p style="color:#6B7280;font-size:13px">📍 ${c.location} • VIN: ${(c.vin||'').slice(0,8)}...</p>
+        <p style="font-size:13px;margin:6px 0">${c.description||''}</p>
+        <div class="price">${moneyUSD(c.price)} <small>USD</small></div>
+        <a class="card-btn" href="car.html?id=${c.id}">View Details →</a>
+      </div>
+    </div>`).join('');
+  document.getElementById('noCars').style.display = cars.length ? 'none' : 'block';
+}
+load();
 </script>
 </body>
 </html>
