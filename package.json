@@ -1,12 +1,14 @@
 {
   "name": "axios-auto-systems",
   "version": "1.0.0",
-  "description": "Axios Auto Systems - Built by Axios, Owned by Dealer",
+  "private": true,
   "type": "module",
-  "scripts": { "dev": "vercel dev" },
+  "scripts": {
+    "dev": "vercel dev"
+  },
   "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
     "nodemailer": "^6.9.14",
-    "pg": "^8.12.0",
     "stripe": "^16.0.0"
   }
 }
