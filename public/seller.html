@@ -19,23 +19,18 @@ header{background:var(--navy);color:#fff;padding:16px 20px;position:sticky;top:0
 .nav-links a{border:1px solid #2A3F66;color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
 .nav-links a.active,.nav-links a:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
 main{max-width:900px;margin:auto;padding:20px}
-.box{background:#fff;border-radius:18px;padding:24px}
+.box{background:#fff;border-radius:18px;padding:24px;margin-bottom:18px}
 .box p{color:#6B7280;margin:8px 0 16px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:13px;border:1px solid #E5E7EB;border-radius:12px}
 .full{grid-column:1/-1}
-.upload{border:2px dashed #D1D5DB;border-radius:14px;padding:18px;text-align:center;cursor:pointer;background:#F9FAFB}
+.upload{border:2px dashed #D1D5DB;border-radius:14px;padding:16px;text-align:center;cursor:pointer;background:#F9FAFB}
 .upload input{display:none}
-.upload img{width:100%;max-height:240px;object-fit:cover;border-radius:12px;display:none;margin-top:10px}
-.upload b{color:var(--navy)}
-.upload span{color:var(--muted);font-size:13px;display:block;margin-top:4px}
+.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.preview img{width:80px;height:60px;object-fit:cover;border-radius:8px}
 .btn{padding:15px;border-radius:999px;border:0;cursor:pointer;font-weight:800;width:100%;margin-top:16px;font-size:16px}
 .btn-gold{background:var(--gold);color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:20px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06)}
-.card-img{height:150px;background:#0B1D3A;display:flex;align-items:center;justify-content:center;font-size:44px}
-.card-img img{width:100%;height:100%;object-fit:cover}
-.card-body{padding:14px}
+.note{background:#FEF3C7;border-radius:12px;padding:12px;font-size:13px;margin-top:12px}
 footer{background:var(--navy);color:#fff;text-align:center;padding:20px;margin-top:30px}
 footer span{color:var(--gold)}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
@@ -44,82 +39,100 @@ footer span{color:var(--gold)}
 <body>
 <header><div class="nav">
 <a class="brand" href="index.html"><img src="logo.svg" alt="AXIOS"><div><b>AXIOS</b><span>AUTO SYSTEMS</span></div></a>
-<div class="nav-links"><a href="index.html">Home</a><a href="buyer.html">🛒 I'm a Buyer</a><a href="seller.html" class="active">💰 I'm a Seller</a></div>
+<div class="nav-links"><a href="index.html">Home</a><a href="buyer.html">🛒 I'm a Buyer</a><a href="seller.html" class="active">💰 I'm a Seller</a><a href="admin.html">Admin</a></div>
 </div></header>
+
 <main>
 <div class="box">
 <h2>Sell Your Car on AXIOS 🚗</h2>
-<p>Add a real photo — cars with photos sell 3x faster.</p>
-<form onsubmit="addCar(event)">
+<p>Auto-verification only. Must score 100% to go live. Price in <b>USD</b>.</p>
+<form onsubmit="submitCar(event)">
 <div class="form-grid">
+<input id="sName" required placeholder="Full Name (must match Bank + ID)">
+<input id="sEmail" required type="email" placeholder="Email">
+<input id="sPhone" required placeholder="Phone / WhatsApp">
+<input id="sBankName" required placeholder="Bank Account Name (must = ID name)">
 <input id="sTitle" required placeholder="Car Title — e.g. Toyota Camry 2020">
-<input id="sPrice" required type="number" placeholder="Price in ₦ — e.g. 8500000">
+<input id="sPrice" required type="number" min="1" placeholder="Price in USD — e.g. 12500">
 <select id="sBrand" required><option value="">Select Brand</option><option>Toyota</option><option>Honda</option><option>Lexus</option><option>Mercedes</option><option>BMW</option><option>Ford</option><option>Other</option></select>
 <select id="sCondition" required><option value="">Condition</option><option>New</option><option>Foreign Used</option><option>Locally Used</option></select>
 <input id="sYear" type="number" placeholder="Year — e.g. 2020">
 <input id="sLocation" placeholder="Location — e.g. Lagos">
-<input id="sName" required placeholder="Your Name">
-<input id="sPhone" required placeholder="WhatsApp / Phone — e.g. 0803...">
+<input id="sVin" required maxlength="17" minlength="17" placeholder="VIN — 17 characters (required)">
 <textarea id="sDesc" class="full" rows="3" placeholder="Description — mileage, colour, features..."></textarea>
 
-<!-- PHOTO UPLOAD -->
-<label class="upload full">
-  <input type="file" id="sPhoto" accept="image/*" onchange="previewPhoto(event)">
-  <div id="uploadText"><b>📸 Click to Upload Car Photo</b><span>JPG / PNG • Max 1 photo • Auto-compressed</span></div>
-  <img id="photoPreview">
-</label>
+<label class="upload full"><input type="file" id="sPhotos" accept="image/*" multiple onchange="previewPhotos(event)"><b>📸 Upload 8 Photos (Required)</b><span>Front, Back, Left, Right, Interior, Engine, Dashboard, Tyres</span><div id="photoPreview" class="preview"></div></label>
+<label class="upload full"><input type="file" id="sVideo" accept="video/*" onchange="document.getElementById('videoName').textContent=this.files[0]?.name||''"><b>🎥 Upload 30 Sec Video (Required)</b><span id="videoName">Walk-around video of car</span></label>
+<label class="upload full"><input type="file" id="sDocs" accept="image/*,.pdf" multiple onchange="document.getElementById('docName').textContent=this.files.length+' files selected'"><b>📄 Upload Documents (Required)</b><span id="docName">Title + Registration + Inspection (3 files)</span></label>
+<label class="upload full"><input type="file" id="sId" accept="image/*,.pdf" onchange="document.getElementById('idName').textContent=this.files[0]?.name||''"><b>🪪 Government ID + Selfie (Required)</b><span id="idName">ID must match Bank Name</span></label>
 </div>
-<button class="btn btn-gold" type="submit">✅ Publish My Car — It's Free</button>
-<p style="text-align:center;font-size:13px">Buyers will contact you directly on WhatsApp / Phone.</p>
+
+<div class="note">⚠️ By submitting, you agree documents are real. Money is held in USD by gateway until buyer confirms delivery. Fake documents = auto-reject + ban.</div>
+<button class="btn btn-gold" type="submit">✅ Submit for Auto-Verification</button>
 </form>
+<div id="result" style="margin-top:16px;font-weight:800"></div>
 </div>
-
-<h2 style="margin:24px 0 10px">My Listings</h2>
-<div id="myGrid" class="grid"></div>
-<div id="myEmpty" style="background:#fff;border:2px dashed #D1D5DB;border-radius:16px;padding:24px;text-align:center;color:#6B7280">You have no listings yet.</div>
 </main>
-<footer>© 2026 <span>AXIOS AUTO SYSTEMS</span></footer>
-<script>
-let cars=JSON.parse(localStorage.getItem('axios_cars')||'null')||[];
-let uploadedImage="";
-function save(){localStorage.setItem('axios_cars',JSON.stringify(cars));}
 
-// Compress photo so localStorage doesn't fill up
-function previewPhoto(e){
-  let file=e.target.files[0]; if(!file) return;
-  let reader=new FileReader();
-  reader.onload=function(ev){
-    let img=new Image();
-    img.onload=function(){
-      let canvas=document.createElement('canvas');
-      let max=800; let w=img.width, h=img.height;
-      if(w>max){ h=h*max/w; w=max; }
-      canvas.width=w; canvas.height=h;
-      canvas.getContext('2d').drawImage(img,0,0,w,h);
-      uploadedImage=canvas.toDataURL('image/jpeg',0.75);
-      let p=document.getElementById('photoPreview');
-      p.src=uploadedImage; p.style.display='block';
-      document.getElementById('uploadText').innerHTML='<b>✅ Photo Ready — Click to Change</b>';
+<footer>© 2026 <span>AXIOS AUTO SYSTEMS</span> — Prices in USD</footer>
+
+<script>
+let photoUrls = [];
+function previewPhotos(e){
+  photoUrls = [];
+  document.getElementById('photoPreview').innerHTML = '';
+  [...e.target.files].slice(0,8).forEach(f=>{
+    let r = new FileReader();
+    r.onload = ev => {
+      photoUrls.push(ev.target.result);
+      let img = document.createElement('img'); img.src = ev.target.result;
+      document.getElementById('photoPreview').appendChild(img);
     };
-    img.src=ev.target.result;
-  };
-  reader.readAsDataURL(file);
+    r.readAsDataURL(f);
+  });
 }
-function renderMy(){
-  let mine=cars.filter(c=>c.mine);
-  document.getElementById('myGrid').innerHTML=mine.map(c=>`<div class="card"><div class="card-img">${c.image?`<img src="${c.image}">`:c.emoji||'🚗'}</div><div class="card-body"><h3>${c.title}</h3><p>₦${Number(c.price).toLocaleString()} • ${c.location}</p><button onclick="deleteCar(${c.id})" style="width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;background:#FEE2E2;color:#991B1B;font-weight:800;cursor:pointer">🗑 Delete</button></div></div>`).join('');
-  document.getElementById('myEmpty').style.display=mine.length?'none':'block';
-}
-function addCar(e){
+
+async function submitCar(e){
   e.preventDefault();
-  let car={id:Date.now(),title:document.getElementById('sTitle').value,price:document.getElementById('sPrice').value,brand:document.getElementById('sBrand').value,condition:document.getElementById('sCondition').value,year:document.getElementById('sYear').value,location:document.getElementById('sLocation').value||'Nigeria',name:document.getElementById('sName').value,phone:document.getElementById('sPhone').value,desc:document.getElementById('sDesc').value,emoji:"🚗",image:uploadedImage,mine:true};
-  cars.unshift(car);
-  try{ save(); }catch(err){ alert('Photo too large. Try a smaller photo. Your listing was saved without photo.'); car.image=""; save(); }
-  e.target.reset(); uploadedImage=""; document.getElementById('photoPreview').style.display='none'; document.getElementById('uploadText').innerHTML='<b>📸 Click to Upload Car Photo</b><span>JPG / PNG • Max 1 photo • Auto-compressed</span>';
-  alert('✅ Your car with photo is live!'); renderMy();
+  const vin = document.getElementById('sVin').value.trim();
+  if(vin.length !== 17){ alert('VIN must be exactly 17 characters'); return; }
+  if(photoUrls.length < 8){ if(!confirm(`You uploaded ${photoUrls.length}/8 photos. Continue anyway? Auto-verification will reject if <8.`)) return; }
+
+  const payload = {
+    seller: {
+      id: 1,
+      full_name: document.getElementById('sName').value,
+      email: document.getElementById('sEmail').value,
+      phone: document.getElementById('sPhone').value,
+      bank_account_name: document.getElementById('sBankName').value,
+      idVerified: !!document.getElementById('sId').files[0]
+    },
+    car: {
+      title: document.getElementById('sTitle').value,
+      brand: document.getElementById('sBrand').value,
+      price: Number(document.getElementById('sPrice').value), // USD
+      vin: vin,
+      condition: document.getElementById('sCondition').value,
+      year: Number(document.getElementById('sYear').value),
+      location: document.getElementById('sLocation').value || 'Nigeria',
+      description: document.getElementById('sDesc').value
+    },
+    files: {
+      photos: photoUrls,
+      video: !!document.getElementById('sVideo').files[0] ? 'video-uploaded' : '',
+      documents: Array.from(document.getElementById('sDocs').files).map(f=>f.name)
+    }
+  };
+
+  const r = await fetch('/api/cars', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+  const data = await r.json();
+  if(data.status === 'live'){
+    document.getElementById('result').innerHTML = `✅ LIVE! Score 100/100. Your car is now on Buyer page for $${Number(payload.car.price).toLocaleString()} USD.`;
+  } else {
+    document.getElementById('result').innerHTML = `❌ AUTO-REJECTED. Score: ${data.verification_score}/100. Fix and resubmit. Check your email.`;
+  }
+  e.target.reset(); photoUrls = []; document.getElementById('photoPreview').innerHTML='';
 }
-function deleteCar(id){if(!confirm('Delete this listing?'))return;cars=cars.filter(c=>c.id!==id);save();renderMy();}
-renderMy();
 </script>
 </body>
 </html>
