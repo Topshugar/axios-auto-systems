@@ -82,7 +82,8 @@ function moneyUSD(n){ return "$" + Number(n).toLocaleString() + " USD"; }
 
 async function load(){
   try{
-    const r = await fetch('/api/admin/cars');
+    // FIXED: was /api/admin/cars, now /api/admin-cars
+    const r = await fetch('/api/admin-cars');
     cars = await r.json();
   }catch(e){
     cars = [
