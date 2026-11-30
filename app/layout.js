@@ -1,0 +1,5 @@
+import './globals.css';
+export const metadata = { title: 'Axios Auto Systems - Worthy of Trust', description: 'Only fully verified cars. Buyer chooses Partner. Money released only after delivery.' };
+export default function RootLayout({ children }) {
+  return (<html lang="en"><body><header style={{display:'flex',alignItems:'center',gap:12,padding:'16px 20px',borderBottom:'1px solid #eee'}}><img src="/logo.svg" alt="Axios Auto Systems" style={{height:56}} /><nav style={{marginLeft:'auto',display:'flex',gap:16}}><a href="/">Home</a><a href="/buyer">Buy</a><a href="/seller">Sell</a><a href="/partner">Become A Partner</a><a href="/admin">Admin</a></nav></header><main>{children}</main><footer style={{padding:20,textAlign:'center',color:'#666'}}>© Axios Auto Systems - Axios = Worthy of Trust</footer></body></html>);
+}
