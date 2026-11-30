@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — View Only — AXIOS AUTO SYSTEMS</title>
+<link rel="icon" href="logo.svg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+:root{--navy:#0B1D3A;--gold:#C9A227;--light:#F6F7F9;--muted:#6B7280}
+body{background:var(--light);color:var(--navy)}
+header{background:#fff;border-bottom:1px solid #E5E7EB;padding:12px 20px;position:sticky;top:0}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+.brand img{width:72px;height:56px;object-fit:contain}
+.brand b{font-size:24px;letter-spacing:4px;font-weight:400}
+.brand span{display:block;font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.nav-links a{border:1px solid #E5E7EB;color:var(--navy);padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
+.nav-links a.active,.nav-links a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:1100px;margin:auto;padding:20px}
+.alert{background:#FEF3C7;border:1px solid #FDE68A;border-radius:14px;padding:14px;font-size:13px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.stat{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.stat b{font-size:24px;display:block}
+.stat span{font-size:12px;color:#6B7280}
+.toolbar{background:#fff;border-radius:14px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input,.toolbar select{flex:1;min-width:160px;padding:11px;border:1px solid #E5E7EB;border-radius:10px}
+.table-wrap{background:#fff;border-radius:16px;overflow:auto;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:13px 12px;text-align:left;border-bottom:1px solid #F1F5F9;font-size:13px;vertical-align:top}
+th{background:#0B1D3A;color:#fff;white-space:nowrap}
+.pill{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.live{background:#D1FAE5;color:#065F46}
+.rejected{background:#FEE2E2;color:#991B1B}
+.pending{background:#FEF3C7;color:#92400E}
+.view-btn{background:#0B1D3A;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:800;font-size:12px;white-space:nowrap}
+.audit{font-size:11px;color:#6B7280;max-width:220px;white-space:pre-wrap}
+footer{background:var(--navy);color:#fff;text-align:center;padding:20px;margin-top:30px}
+footer span{color:var(--gold)}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href="index.html"><img src="logo.svg" alt="AXIOS AUTO SYSTEMS"><div><b>AXIOS</b><span>AUTO SYSTEMS</span></div></a>
+<div class="nav-links"><a href="index.html">Home</a><a href="buyer.html">Buyer</a><a href="seller.html">Seller</a><a href="admin.html" class="active">Admin — View Only</a></div>
+</div></header>
+
+<main>
+<h1>Admin Dashboard 👁️</h1>
+<p style="color:#6B7280;margin:6px 0 14px">VIEW ONLY. Verification is automatic. No approve / reject button exists by design.</p>
+
+<div class="alert">⚠️ <b>Rule:</b> System auto-approves at 100% and auto-rejects below 100%. Admin cannot override, edit, or delete audit logs. Every decision is saved with time.</div>
+
+<div class="stats">
+<div class="stat"><b id="cTotal">0</b><span>Total Cars</span></div>
+<div class="stat"><b id="cLive" style="color:#059669">0</b><span>Live (100%)</span></div>
+<div class="stat"><b id="cRejected" style="color:#DC2626">0</b><span>Rejected</span></div>
+<div class="stat"><b id="cPending" style="color:#D97706">0</b><span>Pending</span></div>
+</div>
+
+<div class="toolbar">
+<input id="search" oninput="render()" placeholder="Search by title, VIN, status...">
+<select id="filterStatus" onchange="render()"><option value="">All Status</option><option value="live">Live Only</option><option value="rejected">Rejected Only</option><option value="pending">Pending Only</option></select>
+<button onclick="load()" style="padding:11px 18px;border:0;border-radius:10px;background:#0B1D3A;color:#fff;font-weight:800;cursor:pointer">Refresh</button>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Car</th><th>VIN</th><th>Price (USD)</th><th>Score</th><th>Status</th><th>Audit Log</th><th>Action</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div id="empty" style="background:#fff;border:2px dashed #D1D5DB;border-radius:14px;padding:24px;text-align:center;color:#6B7280;margin-top:14px;display:none">No cars found.</div>
+</main>
+
+<footer>© 2026 <span>AXIOS AUTO SYSTEMS</span> — Admin is View Only</footer>
+
+<script>
+let cars = [];
+function moneyUSD(n){ return "$" + Number(n).toLocaleString() + " USD"; }
+
+async function load(){
+  try{
+    const r = await fetch('/api/admin/cars');
+    cars = await r.json();
+  }catch(e){
+    cars = [
+      {id:1,title:"Toyota Camry 2021",vin:"JT2BG22K5V0123456",price:12500,verification_score:100,status:"live",audit_log:[{time:"2026-11-30T10:00:00Z",score:100,failed:[]}],created_at:"2026-11-30"},
+      {id:2,title:"Lexus RX 350 2019",vin:"JTJBARBZ2K2000001",price:28500,verification_score:100,status:"live",audit_log:[{time:"2026-11-30T10:05:00Z",score:100,failed:[]}],created_at:"2026-11-30"},
+      {id:3,title:"Fake Car Test",vin:"SHORTVIN",price:5000,verification_score:40,status:"rejected",audit_log:[{time:"2026-11-30T10:10:00Z",score:40,failed:["VIN_DECODED","DOCUMENTS_OCR","PHOTOS_VIDEO"]}],created_at:"2026-11-30"}
+    ];
+  }
+  document.getElementById('cTotal').textContent = cars.length;
+  document.getElementById('cLive').textContent = cars.filter(c=>c.status==='live').length;
+  document.getElementById('cRejected').textContent = cars.filter(c=>c.status==='rejected').length;
+  document.getElementById('cPending').textContent = cars.filter(c=>c.status==='pending').length;
+  render();
+}
+
+function render(){
+  let q = (document.getElementById('search').value||'').toLowerCase();
+  let s = document.getElementById('filterStatus').value;
+  let list = cars.filter(c=>{
+    if(s && c.status!==s) return false;
+    if(q && !(c.title+' '+c.vin+' '+c.status).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('rows').innerHTML = list.map(c=>{
+    let audit = Array.isArray(c.audit_log) ? c.audit_log : [];
+    let auditText = audit.map(a=>`Time: ${a.time}\nScore: ${a.score}/100\nFailed: ${(a.failed||[]).join(', ')||'None'}`).join('\n---\n') || 'No audit yet';
+    let pill = c.status==='live' ? 'live' : c.status==='rejected' ? 'rejected' : 'pending';
+    return `<tr>
+      <td><b>${c.title}</b><br><span style="color:#6B7280">${c.created_at||''}</span></td>
+      <td style="font-family:monospace">${c.vin||''}</td>
+      <td><b>${moneyUSD(c.price)}</b></td>
+      <td><b>${c.verification_score}/100</b></td>
+      <td><span class="pill ${pill}">${c.status.toUpperCase()}</span></td>
+      <td class="audit">${auditText}</td>
+      <td><a class="view-btn" href="car.html?id=${c.id}">View →</a></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+}
+load();
+</script>
+</body>
+</html>
