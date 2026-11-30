@@ -1,0 +1,12 @@
+'use client';
+import { useState } from 'react';
+export default function Partner() {
+  const [msg, setMsg] = useState('');
+  async function submit(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const res = await fetch('/api/partners', { method: 'POST', body: JSON.stringify(Object.fromEntries(fd)), headers: { 'Content-Type': 'application/json' } });
+    const d = await res.json(); setMsg(d.message);
+  }
+  return (<div className="container"><h1>Become A Partner</h1><p>Partners are verified gateway owners who hold buyer money safely. You submit your gateway info to Axios. Only Admin can view it and add it to Vercel.</p><form onSubmit={submit} style={{display:'grid',gap:12,maxWidth:650}}><h3>Company</h3><input name="company_name" placeholder="Company Name (as on registration)" required /><input name="reg_number" placeholder="Registration / CAC Number" required /><input name="tax_id" placeholder="Tax ID" required /><input name="country" placeholder="Country" required /><input name="address" placeholder="Company Address" required /><h3>Director</h3><input name="director_name" placeholder="Director Full Name (as on ID)" required /><input name="director_email" placeholder="Director Email" required /><h3>Gateway - Sent To Axios</h3><select name="gateway_name"><option>Stripe</option><option>PayPal Pro</option><option>Checkout.com</option><option>Adyen</option><option>Authorize.net</option><option>2Checkout</option><option>Verifone</option></select><input name="gateway_account_name" placeholder="Gateway Account Name (must = Company Name)" required /><input name="gateway_account_id" placeholder="Gateway Account ID" required /><input name="gateway_public_key" placeholder="Gateway Public Key" required /><input name="gateway_secret_key" placeholder="Gateway Secret Key" required /><input name="webhook_secret" placeholder="Webhook Secret (if any)" /><input name="pci_proof_url" placeholder="PCI DSS Proof URL" required /><h3>Bank</h3><input name="bank_name" placeholder="Bank Name" required /><input name="bank_account_name" placeholder="Bank Account Name (must = Company Name)" required /><input name="bank_account_number" placeholder="Bank Account Number" required /><label><input type="checkbox" required /> I agree to Axios Partnership Agreement, Chargeback & Refund Policy, Hold Until Buyer Confirms</label><button>Submit Partner Application</button></form>{msg && <p>{msg}</p>}</div>);
+}
