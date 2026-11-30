@@ -68,12 +68,14 @@ const id = new URLSearchParams(location.search).get('id');
 async function load(){
   let car = null;
   try{
-    const r = await fetch('/api/cars/' + id);
+    // FIXED: was /api/cars/ + id, now /api/car?id=
+    const r = await fetch('/api/car?id=' + id);
     car = await r.json();
   }catch(e){}
   if(!car || car.error){
     car = {id:id||1,title:"Toyota Camry 2021",brand:"Toyota",price:12500,condition:"Foreign Used",year:2021,location:"Lagos",description:"Very clean, leather seats, reverse camera, low mileage. Full documents verified.",vin:"JT2BG22K5V0123456",photos:[],video_url:"",verification_score:100,status:"live"};
   }
+  window._price = Number(car.price); // USD
   let photos = car.photos && car.photos.length ? car.photos : [];
   let main = photos[0] || '';
 
@@ -129,7 +131,8 @@ async function load(){
 async function payNow(){
   const email = document.getElementById('buyerEmail').value;
   if(!email){ alert('Enter your email first'); return; }
-  const r = await fetch('/api/payments/create', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({car_id: id, buyer_email: email, amount: window._price})});
+  // FIXED: was /api/payments/create, now /api/payment-create
+  const r = await fetch('/api/payment-create', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({car_id: id, buyer_email: email, amount: window._price})});
   const data = await r.json();
   alert('Payment created in USD — HELD by gateway.\nPayment ID: ' + (data.payment_id||'check email') + '\nCopy this ID to confirm delivery later.');
 }
@@ -138,7 +141,8 @@ async function confirmDelivery(){
   const email = document.getElementById('buyerEmail').value;
   if(!pid || !email){ alert('Enter Payment ID + Email'); return; }
   if(!confirm('Are you sure you received the car? This releases money and cannot be undone.')) return;
-  const r = await fetch('/api/payments/confirm-delivery', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({payment_id: pid, buyer_email: email})});
+  // FIXED: was /api/payments/confirm-delivery, now /api/payment-confirm
+  const r = await fetch('/api/payment-confirm', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({payment_id: pid, buyer_email: email})});
   const data = await r.json();
   alert(data.message || 'Money released to seller ✅');
 }
