@@ -3,6 +3,8 @@ import { useState } from 'react';
 
 export default function Partner() {
   const [msg, setMsg] = useState('');
+  const [gateway, setGateway] = useState('Stripe');
+  const isVisaNet = gateway.startsWith('VisaNet');
 
   async function submit(e) {
     e.preventDefault();
@@ -36,7 +38,7 @@ export default function Partner() {
         <input name="director_email" type="email" required />
         <h2>Gateway Particulars — Submitted To The Axios Office</h2>
         <label>Gateway Provider</label>
-        <select name="gateway_name">
+        <select name="gateway_name" value={gateway} onChange={e => setGateway(e.target.value)}>
           <option>Stripe</option>
           <option>PayPal Pro</option>
           <option>Checkout.com</option>
@@ -44,7 +46,39 @@ export default function Partner() {
           <option>Authorize.net</option>
           <option>2Checkout</option>
           <option>Verifone</option>
+          <option>VisaNet - Sampath Bank</option>
+          <option>VisaNet - Commercial Bank</option>
+          <option>VisaNet - Hatton National Bank</option>
+          <option>VisaNet - Seylan Bank</option>
+          <option>VisaNet - CyberSource (Visa)</option>
         </select>
+
+        {isVisaNet && (
+          <>
+            <label>VisaNet Merchant ID, As Issued By The Acquiring Bank</label>
+            <input name="merchant_id" required placeholder="e.g. 123456789" />
+            <label>Acquiring Bank</label>
+            <select name="acquiring_bank" required>
+              <option>Sampath Bank</option>
+              <option>Commercial Bank</option>
+              <option>Hatton National Bank</option>
+              <option>Seylan Bank</option>
+              <option>Other VisaNet Acquirer</option>
+            </select>
+            <label>Settlement Currency</label>
+            <select name="settlement_currency" required>
+              <option>USD</option>
+              <option>LKR</option>
+            </select>
+            <label>Visa Secure / 3-D Secure 2.0</label>
+            <select name="visa_secure_enabled" required>
+              <option>Enabled — Visa Secure Required</option>
+              <option>Not Enabled</option>
+            </select>
+            <p className="muted">VisaNet Partners must have Visa Secure enabled. Applications without Visa Secure shall not be approved for VisaNet transactions.</p>
+          </>
+        )}
+
         <label>Gateway Account Name, Which Must Correspond With The Company Name</label>
         <input name="gateway_account_name" required />
         <label>Gateway Account Identifier</label>
