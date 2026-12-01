@@ -1,6 +1,6 @@
 services:
     - type: web
-    name: axios-auto-systems
+    name: axiosautosystem
     env: node
     region: frankfurt
     plan: free
