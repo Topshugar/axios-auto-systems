@@ -1,0 +1,13 @@
+services:
+    - type: web
+    name: axios-auto-systems
+    env: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+            - key: ADMIN_EMAIL
+        value: Topshugar@outlook.com
+            - key: NODE_VERSION
+        value: 20.18.0
